@@ -464,10 +464,30 @@ local function cursed_hook()
     end
     A.csm=csm
 end
+-- The lobby shows the player's operator and asks how rare their look is. With Carry Forward off the game
+-- still knows the operators of Black Ops 6, but none of their looks: asked about one it stops with an
+-- error, and the player is back in the menu. Then the look counts as a common one, and so does a weapon
+-- or anything else that is asked about here and is not in the game.
+local function looks_hook()
+    local loot=rawget(G,"LOOT")
+    if type(loot)~="table" or A.looks==loot then return end
+    local original,key=slot(loot,"0xf49ee81ce6ffac61")
+    local common=member(member(loot,"Rarity"),"COMMON")
+    if type(original)~="function" or common==nil then return end
+    rawset(loot,key,function(kind,item,...)
+        local result=pack(pcall(original,kind,item,...))
+        if result[1] then return unpack(result,2,result.n) end
+        local what=tostring(kind).." "..tostring(item)
+        once("look "..what,"not in the game now, shown as a common one: "..what)
+        return common
+    end)
+    A.looks=loot
+end
 local function early_hooks()
     pcall(arcade_checkpoint_hooks)
     pcall(checkpoint_card)
     pcall(cursed_hook)
+    pcall(looks_hook)
     pcall(name_hook,"0x615ea1db2da9249a",false)
     pcall(name_hook,"0x5c034961620dbc3c",true)
 end
