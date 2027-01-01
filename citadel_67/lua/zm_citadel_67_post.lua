@@ -112,6 +112,15 @@ local function our_match()
     return place==POI and (dvar_text("ui_mapname")==MAP or dvar_text("mapname")==MAP)
 end
 
+-- With the launcher's "Carry Forward" on, this map and what is loaded with it have more effects (4,021)
+-- than the game can number (3,999): it breaks the start off with "Disconnected due to transmission error".
+-- The launcher says by this setting whether that is on; then the match isn't started, and it is said why.
+local function no_room()
+    if MAP=="zm_sat_ztron4" and dvar_text("kronos_cfwd")=="1" then
+        return TITLE.." can't be played while Carry Forward is on. Turn it off in the Kronos launcher, then start the game again."
+    end
+end
+
 -- A copy of the launcher's record with our place; its own is not changed.
 local function our_record(record,place)
     place=place or POI
@@ -207,6 +216,7 @@ local function go_on(k,entry,controller)
         return false
     end
     if in_frontend()~=true then return refuse("Return to the Zombies menu before going on with "..TITLE..".") end
+    local full=no_room();if full then return refuse(full) end
     if saved_letter()~=entry.letter then return refuse("This saved game has changed. Open Continue Saved Game again.") end
     local state=rawget(G,"LUMEN_ZM_LOCAL_START")
     local play=slot(rawget(G,"Playlist"),"DoPlaylistId")
@@ -731,6 +741,13 @@ local function install()
         return function(id,...)
             local source,place=SOURCE[id],POI
             if not source or not mine(catalogue.by_id[id]) then return original(id,...) end
+            local full=no_room()
+            if full then
+                log("start "..id.." refused: "..full)
+                local popup=slot(slot(rawget(G,"LUI"),"FlowManager"),"RequestErrorPopup")
+                if type(popup)=="function" then pcall(popup,state.scope or state.controller or 0,TITLE,full) end
+                return
+            end
             if A.going_on then place=POI.."_continue" end
             local controller=state.scope or state.controller or 0
             local as=start_of(id,controller)

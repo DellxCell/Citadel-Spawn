@@ -8,7 +8,7 @@ The Citadel has fallen, and the dead have claimed its square. How long can you l
 
 ## Download
 
-Get **Citadel-Spawn-1.0.zip** from [Releases](https://github.com/DellxCell/Citadel-Spawn/releases/latest) and follow the [install steps](#install). It isn't in the Kronos Workshop yet.
+Get **Citadel-Spawn-1.1.zip** from [Releases](https://github.com/DellxCell/Citadel-Spawn/releases/latest) and follow the [install steps](#install). It isn't in the Kronos Workshop yet.
 
 Choose **Citadel Spawn** in **Zombies → Survival** or **Cursed Survival**. For **Mr. Peeks Mayhem**, select Citadel Spawn in Cursed Survival and equip the Mr. Peeks relic.
 
@@ -44,11 +44,12 @@ Solo matches can be saved with **Save & Quit** and picked up later, even after y
 ## Requirements
 
 - Black Ops 7 with **Kronos** set up (run the Kronos launcher at least once)
+- **Carry Forward turned off** in the Kronos launcher. Citadel Spawn can't load with it on in Kronos v1.43. If it's on, the map tells you instead of starting. Turn it off, then start the game again.
 - No other files needed: it doesn't replace any Kronos or game files
 
 ## Install
 
-1. Download **[Citadel-Spawn-1.0.zip](https://github.com/DellxCell/Citadel-Spawn/releases/download/v1.0/Citadel-Spawn-1.0.zip)**.
+1. Download **[Citadel-Spawn-1.1.zip](https://github.com/DellxCell/Citadel-Spawn/releases/download/v1.1/Citadel-Spawn-1.1.zip)**.
 2. Close Black Ops 7 and KronosLauncher completely.
 3. Extract the zip into `C:\Kronos\cod25\kronos\mods`. You should end up with `C:\Kronos\cod25\kronos\mods\citadel_67\mod.json`, plus the `scripts`, `lua` and `images` folders next to it.
 4. Launch the game through Kronos as usual.
